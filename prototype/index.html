@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KVR BEST - The IFMS Company | Workforce & Attendance Management</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/kvr-icon.png">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Application CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ========================================================================
+       PAGE 1: KVR BEST ROLE GATEWAY & LAUNCHPAD
+       Select User Role & Parameters -> Move to Second Page
+       ======================================================================== -->
+  <div id="page-gateway" class="portal-page">
+    <!-- Gateway Header -->
+    <header class="portal-header">
+      <div class="portal-brand" onclick="app.returnToGateway()" style="cursor:pointer;" title="KVR BEST - THE IFMS COMPANY">
+        <img src="assets/kvr-horizontal-white.png" alt="KVR BEST - THE IFMS COMPANY" class="portal-logo-img js-brand-logo-horiz">
+        <div class="portal-brand-text">
+          <div class="portal-brand-name">KVR <span class="cyan">BEST</span></div>
+          <div class="portal-tagline">THE IFMS COMPANY · Integrated Facility & Workforce Management</div>
+        </div>
+      </div>
+      <div style="display:flex; align-items:center; gap:12px;">
+        <div class="portal-live-badge">
+          <span>●</span> Live Geofence Engine Active (v2.5)
+        </div>
+        <button class="theme-toggle-btn js-theme-toggle" onclick="app.toggleTheme()" title="Switch Light / Dark Theme">
+          <span class="theme-icon">☀️</span>
+          <span class="theme-text">Light</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Gateway Main Body -->
+    <main class="portal-hero">
+      <div class="portal-hero-badge">
+        <span>🌐</span> Enterprise Access Gateway
+      </div>
+      <h1 class="portal-hero-title">
+        Select Access Role & Platform
+      </h1>
+      <p class="portal-hero-desc">
+        Welcome to <strong>KVR BEST</strong> Workforce & Facility Management Portal. Select your role below to launch into the system. 
+        <strong>Super Admin</strong> operates via the full-scale <strong>Web Dashboard</strong>, while <strong>HR, Supervisor, and Employees</strong> operate via the dedicated <strong>Native Mobile Application</strong>.
+      </p>
+
+      <!-- 5 Interactive Role Selection Cards -->
+      <div class="portal-roles-grid">
+        <!-- 1. Super Admin (Web Dashboard Only) -->
+        <div class="portal-role-card selected" data-gateway-role="super_admin" onclick="app.selectGatewayRole('super_admin')">
+          <div class="portal-role-card-top">
+            <div class="portal-role-icon">👑</div>
+            <span class="portal-platform-badge badge-web">💻 Web Only</span>
+          </div>
+          <div class="portal-role-title">Super Admin</div>
+          <div class="portal-role-subtitle">Central Enterprise Governance</div>
+          <div class="portal-role-location">📍 Central Corporate HQ</div>
+          <ul class="portal-role-features">
+            <li><span class="check">✔</span> 23 Admin Modules & Controls</li>
+            <li><span class="check">✔</span> Global Workforce KPI Stream</li>
+            <li><span class="check">✔</span> Branch & Department Settings</li>
+            <li><span class="check">✔</span> GPS Geofence Perimeter Rules</li>
+          </ul>
+          <button class="portal-role-btn" onclick="app.launchFromGateway('super_admin')">Enter Web Dashboard →</button>
+        </div>
+
+        <!-- 2. HR Manager (Mobile App) -->
+        <div class="portal-role-card" data-gateway-role="hr" onclick="app.selectGatewayRole('hr')">
+          <div class="portal-role-card-top">
+            <div class="portal-role-icon">💼</div>
+            <span class="portal-platform-badge badge-phone">📱 Phone App</span>
+          </div>
+          <div class="portal-role-title">HR Manager</div>
+          <div class="portal-role-subtitle">Workforce Operations & Approvals</div>
+          <div class="portal-role-location">📍 Regional HR Operations</div>
+          <ul class="portal-role-features">
+            <li><span class="check">✔</span> Real-Time Attendance Stream</li>
+            <li><span class="check">✔</span> 1-Tap Leave & Travel Approvals</li>
+            <li><span class="check">✔</span> Employee Roster & Profiles</li>
+            <li><span class="check">✔</span> Anomaly Detection Review</li>
+          </ul>
+          <button class="portal-role-btn" onclick="app.launchFromGateway('hr')">Launch HR App →</button>
+        </div>
+
+        <!-- 3. Store Supervisor (Mobile App) -->
+        <div class="portal-role-card" data-gateway-role="supervisor" onclick="app.selectGatewayRole('supervisor')">
+          <div class="portal-role-card-top">
+            <div class="portal-role-icon">📱</div>
+            <span class="portal-platform-badge badge-phone">📱 Phone App</span>
+          </div>
+          <div class="portal-role-title">Store Supervisor</div>
+          <div class="portal-role-subtitle">Store Shift & Handover Lead</div>
+          <div class="portal-role-location">📍 Madithope Supermarket</div>
+          <ul class="portal-role-features">
+            <li><span class="check">✔</span> Morning / Second Shift Handover</li>
+            <li><span class="check">✔</span> Temporary Staff Assignment</li>
+            <li><span class="check">✔</span> 7-Day Shift Status Review</li>
+            <li><span class="check">✔</span> Store Attendance Audit</li>
+          </ul>
+          <button class="portal-role-btn" onclick="app.launchFromGateway('supervisor')">Launch Supervisor App →</button>
+        </div>
+
+        <!-- 4. Employee: Sudha R (Mobile App) -->
+        <div class="portal-role-card" data-gateway-role="employee" onclick="app.selectGatewayRole('employee')">
+          <div class="portal-role-card-top">
+            <div class="portal-role-icon">👤</div>
+            <span class="portal-platform-badge badge-phone">📱 Phone App</span>
+          </div>
+          <div class="portal-role-title">Sudha R</div>
+          <div class="portal-role-subtitle">Grocery Billing Staff (EMP-0412)</div>
+          <div class="portal-role-location">📍 Madithope · Billing #3</div>
+          <ul class="portal-role-features">
+            <li><span class="check">✔</span> 20m Geofence GPS Punch In/Out</li>
+            <li><span class="check">✔</span> Today's Shift Card (6 AM – 2 PM)</li>
+            <li><span class="check">✔</span> 7-Day Shift Schedule Roster</li>
+            <li><span class="check">✔</span> Digital ID Card & Leave Portal</li>
+          </ul>
+          <button class="portal-role-btn" onclick="app.launchFromGateway('employee')">Launch Employee App →</button>
+        </div>
+
+        <!-- 5. Field Marketing: Ramesh K (Mobile App) -->
+        <div class="portal-role-card" data-gateway-role="marketing" onclick="app.selectGatewayRole('marketing')">
+          <div class="portal-role-card-top">
+            <div class="portal-role-icon">🛵</div>
+            <span class="portal-platform-badge badge-phone">📱 Phone App</span>
+          </div>
+          <div class="portal-role-title">Ramesh K</div>
+          <div class="portal-role-subtitle">Field Marketing Executive</div>
+          <div class="portal-role-location">📍 Field Retail Route</div>
+          <ul class="portal-role-features">
+            <li><span class="check">✔</span> Multi-Shop Field Visit GPS Check-In</li>
+            <li><span class="check">✔</span> Client Remarks & Photo Logging</li>
+            <li><span class="check">✔</span> Route Mileage Tracking</li>
+            <li><span class="check">✔</span> Daily Field Visit Target</li>
+          </ul>
+          <button class="portal-role-btn" onclick="app.launchFromGateway('marketing')">Launch Field App →</button>
+        </div>
+      </div>
+
+      <!-- Environment Parameters Panel on Gateway -->
+      <div class="portal-env-container">
+        <div class="portal-env-label">
+          <span>📍</span> <strong>Simulate GPS Location Scenario:</strong>
+        </div>
+        <div class="portal-env-pills">
+          <button id="gateway-gps-valid" class="portal-env-btn active-valid" onclick="app.setGatewayScenario('valid_shop')">
+            ● Madithope Shop (18m - Inside Geofence)
+          </button>
+          <button id="gateway-gps-wrong" class="portal-env-btn" onclick="app.setGatewayScenario('wrong_shop')">
+            ⚠️ Puduppettai Shop (Blocked Outside 20m)
+          </button>
+        </div>
+        <button class="portal-launch-all-btn" onclick="app.launchSelectedRole()">
+          Enter Selected Interface →
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <!-- ========================================================================
+       PAGE 2: LIVE APPLICATION VIEW
+       Super Admin: Web Only (Desktop 1440px)
+       HR, Supervisor, Employee, Marketing: Native Phone App Only
+       ======================================================================== -->
+  <div id="page-app" style="display:none;">
+    <!-- Topbar for Page 2: Clickable Logo -> Page 1 | Top-Right Theme Toggle -->
+    <header class="app-topbar">
+      <div class="demo-brand" onclick="app.returnToGateway()" style="cursor:pointer;" title="Click logo to return to First Page">
+        <img src="assets/kvr-horizontal-white.png" alt="KVR BEST" class="js-brand-logo-horiz" style="height:36px; width:auto;">
+      </div>
+
+      <div style="display:flex; align-items:center; gap:12px;">
+        <span id="active-role-indicator" class="portal-live-badge" style="background:rgba(0, 172, 210, 0.14); border-color:rgba(0, 172, 210, 0.35); color:var(--color-cyan-light);">
+          👑 Super Admin (Web)
+        </span>
+        <button class="theme-toggle-btn js-theme-toggle" onclick="app.toggleTheme()" title="Switch Light / Dark Theme">
+          <span class="theme-icon">☀️</span>
+          <span class="theme-text">Light</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Viewport Container (Desktop for Admin, Mobile for all others) -->
+    <div id="viewport-container" class="viewport-outer-container mode-desktop">
+      <div class="app-container">
+        
+        <!-- Mobile Hardware Top (Visible only in Mobile Viewport Mode) -->
+        <div class="mobile-device-header">
+          <div style="font-size:0.75rem; font-weight:700;">6:02</div>
+          <div class="mobile-dynamic-island">
+            <span style="color:#00ACD2;">● KVR GPS 7m</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:5px; font-size:0.7rem;">
+            <span>5G</span>
+            <span>98%</span>
+          </div>
+        </div>
+
+        <!-- App Content Mounting Root -->
+        <div id="app-root" style="flex:1; min-height:0; display:flex; flex-direction:column; min-width:0; overflow:hidden;">
+          <!-- Dynamically rendered by WorkforceApp.render() -->
+        </div>
+
+        <!-- Mobile Home Indicator -->
+        <div class="mobile-home-indicator"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODALS: TEMPORARY STAFF REPLACEMENT & MARKETING REMARKS
+       ======================================================================== -->
+  
+  <!-- 1. Modal: Assign Temporary Employee -->
+  <div id="modal-temp-replacement" class="modal-overlay">
+    <div class="modal-box">
+      <div style="padding:18px 20px; background:var(--color-primary-navy); color:white; display:flex; justify-content:space-between; align-items:center;">
+        <strong style="font-family:var(--font-heading); font-size:1.05rem;">Assign Temporary Relief Staff</strong>
+        <button data-close-modal style="color:white; font-size:1.1rem;">✕</button>
+      </div>
+      <form id="form-temp-replacement">
+        <div style="padding:20px;">
+          <div style="background:#FFF7ED; border:1px solid #FF6D00; border-radius:8px; padding:12px; margin-bottom:14px; font-size:0.78rem; color:#9A3412;">
+            <strong>Leave Gap:</strong> Radha (Electronics Section) approved for leave on <strong>28–29 Nov</strong> at <strong>Madithope Shop</strong>. Assign a relief employee to cover this shift.
+          </div>
+
+          <div style="margin-bottom:14px;">
+            <label style="display:block; font-size:0.78rem; font-weight:700; color:var(--slate-700); margin-bottom:4px;">Select Temporary Employee *</label>
+            <select name="tempEmployee" style="width:100%; height:40px; border-radius:8px; border:1px solid var(--slate-300); padding:0 10px; font-size:0.85rem;" required>
+              <option value="Priya T (Relief Staff)">Priya T (Available Relief Staff - 0 shifts this week)</option>
+              <option value="Karthik M (Relief Staff)">Karthik M (Available Relief Staff)</option>
+            </select>
+          </div>
+
+          <input type="hidden" name="dates" value="28–29 Nov">
+          <input type="hidden" name="shop" value="Madithope Shop (Electronics)">
+
+          <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px;">
+            <button type="button" data-close-modal style="padding:8px 16px; border-radius:8px; background:var(--slate-100); font-size:0.82rem; font-weight:600;">Cancel</button>
+            <button type="submit" style="padding:8px 18px; border-radius:8px; background:var(--color-primary-cyan); color:white; font-size:0.82rem; font-weight:700;">Confirm Assignment →</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. Modal: Marketing Check-Out Mandatory Remarks -->
+  <div id="modal-marketing-remarks" class="modal-overlay">
+    <div class="modal-box">
+      <div style="padding:18px 20px; background:var(--color-primary-navy); color:white; display:flex; justify-content:space-between; align-items:center;">
+        <strong style="font-family:var(--font-heading); font-size:1.05rem;">Visit Check-Out & Mandatory Remarks</strong>
+        <button data-close-modal style="color:white; font-size:1.1rem;">✕</button>
+      </div>
+      <form id="form-marketing-remarks">
+        <div style="padding:20px;">
+          <div style="font-size:0.8rem; color:var(--slate-600); margin-bottom:12px;">
+            Completing field visit at <strong>New Bus Stand Shop</strong> (GPS Verified: 14m). Mandatory remarks are required to close the visit.
+          </div>
+
+          <div style="margin-bottom:16px;">
+            <label style="display:block; font-size:0.78rem; font-weight:700; color:var(--slate-700); margin-bottom:4px;">Visit Remarks & Audit Notes *</label>
+            <textarea name="remarks" style="width:100%; height:80px; border-radius:8px; border:1px solid var(--slate-300); padding:10px; font-size:0.85rem;" placeholder="Enter stock condition, promo setup or manager feedback..." required>Restocked promotional displays for afternoon rush. Cash counter POS terminal sync verified with supervisor.</textarea>
+          </div>
+
+          <div style="display:flex; justify-content:flex-end; gap:10px;">
+            <button type="button" data-close-modal style="padding:8px 16px; border-radius:8px; background:var(--slate-100); font-size:0.82rem; font-weight:600;">Cancel</button>
+            <button type="submit" style="padding:8px 18px; border-radius:8px; background:var(--color-danger); color:white; font-size:0.82rem; font-weight:700;">Complete Visit & Start Next Buffer →</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

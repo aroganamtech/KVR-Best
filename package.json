@@ -1,0 +1,12 @@
+{
+  "name": "kvr-best",
+  "private": true,
+  "description": "KVR BEST project root: website + admin (web), backend and mobile app",
+  "scripts": {
+    "install:all": "npm --prefix web install && npm --prefix web/backend install",
+    "dev": "npm --prefix web run dev",
+    "dev:backend": "npm --prefix web/backend run dev",
+    "build": "npm --prefix web run build",
+    "preview": "npm --prefix web run preview"
+  }
+}

@@ -1,0 +1,55 @@
+Admin login password:
+kvrbestadmin 
+kvrinnovexa@123
+
+hr 
+kvrbhr002
+naveen@2278
+
+Manager
+kvrbm001
+kvrbm123
+
+supervisor
+kvrbsp004
+kvrbsp1234
+
+Employee
+kvrbEMP005
+kvrbe1234
+
+Employee
+kvrbEMPS001
+kvrbe123
+
+login issue is still open. If npm run admin:init
+
+backend vercal url : https://kvrbestbackend.vercel.app/
+
+u3982478-518e770412b1949f96c8f435
+
+render 
+backend url: https://kvr-best.onrender.com
+
+
+
+
+
+Website link: https://glistening-lolly-0cabfe.netlify.app/
+
+For Admin : https://glistening-lolly-0cabfe.netlify.app/kvradmin
+
+Admin user name : kvrbestadmin
+Admin Password : kvrinnovexa@123
+
+App HR Login : 
+kvrbhr002
+naveen@2278
+
+App supervisor login :
+kvrbsp004
+kvrbsp1234
+
+App employee Login :
+kvrbEMP005
+kvrbe1234

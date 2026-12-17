@@ -1,0 +1,18 @@
+# KVR BEST admin (served from /kvradmin/) - single-page app routing for Apache / LiteSpeed (Hostinger).
+# Any URL under /kvradmin/ that is not a real file (for example /kvradmin/dashboard) is served by index.html,
+# so refreshing an admin page never gives a 404.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /kvradmin/
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /kvradmin/index.html [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  Header set X-Robots-Tag "noindex, nofollow"
+</IfModule>

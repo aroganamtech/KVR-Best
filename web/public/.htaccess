@@ -1,0 +1,18 @@
+# KVR BEST - single-page app routing for Apache / LiteSpeed (Hostinger).
+# Any URL that is not a real file or folder (for example /admin, /careers) is served by index.html,
+# and React then shows the right page. Without this, opening /admin directly shows "page not found".
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /index.html [L]
+</IfModule>
+
+# Always revalidate the HTML so visitors get new deployments straight away.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

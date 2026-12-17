@@ -1,0 +1,22 @@
+{
+  "name": "innovexa-workforce-prototype",
+  "version": "2.4.0",
+  "description": "Geo-Location Based Workforce Management System Prototype",
+  "main": "index.html",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "preview": "npx serve -l 8090 dist",
+    "start": "node scripts/build.js && npx serve -l 8090 dist",
+    "dev": "npx serve -l 8090 ."
+  },
+  "keywords": [
+    "workforce-management",
+    "geo-location",
+    "gps-attendance",
+    "shift-scheduling",
+    "field-visits",
+    "innovexa"
+  ],
+  "author": "Innovexa Technologies",
+  "license": "ISC"
+}
